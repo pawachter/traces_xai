@@ -1,0 +1,12 @@
+base: gan.yaml
+arm: gan_gat
+env:
+  PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+model:
+  gen: gat
+  vae_repo: black-forest-labs/FLUX.2-klein-base-4B
+  vae_revision: a3b4f4849157f664bdbc776fd7453c2783562f4d
+loss:
+  lambda_latd: 1.0
+train:
+  vae_grad_ckpt: true

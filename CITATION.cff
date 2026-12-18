@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper below."
+
+title: "traces_xai: Where GANs and Diffusion Models Leave Their Traces"
+abstract: >-
+  Code for training six mask-conditioned generators on PhenoBench, evaluating the
+  realism (Kernel Inception Distance) and usefulness (train on synthetic, test on real)
+  of their sugar-beet images, training synthetic-image detectors, and explaining them
+  with exact contrastive Shapley and Owen attribution over semantic regions, spatial
+  scales and image patches.
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/pawachter/traces_xai"
+
+keywords:
+  - Synthetic Data
+  - Generative AI
+  - Explainable AI
+  - Generative Adversarial Networks
+  - Diffusion Models
+
+authors:
+  - family-names: Wachter
+    given-names: Paul
+    email: p.wachter@hs-osnabrueck.de
+    orcid: "https://orcid.org/0000-0002-6224-6140"
+    affiliation: "Osnabrück University of Applied Sciences, Faculty of Engineering and Computer Science"
+  - family-names: Niehaus
+    given-names: Lukas
+    email: l.niehaus.1@hs-osnabrueck.de
+    orcid: "https://orcid.org/0009-0009-9978-6851"
+    affiliation: "Osnabrück University of Applied Sciences, Faculty of Engineering and Computer Science; Osnabrück University, Institute of Cognitive Science"
+  - family-names: Schöning
+    given-names: Julius
+    email: j.schoening@hs-osnabrueck.de
+    orcid: "https://orcid.org/0000-0003-4921-5179"
+    affiliation: "Osnabrück University of Applied Sciences, Faculty of Engineering and Computer Science"
+
+preferred-citation:
+  type: conference-paper
+  title: "Where GANs and Diffusion Models Leave Their Traces: An XAI Comparison on Synthetic Sugar-Beet Imagery"
+  authors:
+    - family-names: Wachter
+      given-names: Paul
+      orcid: "https://orcid.org/0000-0002-6224-6140"
+    - family-names: Niehaus
+      given-names: Lukas
+      orcid: "https://orcid.org/0009-0009-9978-6851"
+    - family-names: Schöning
+      given-names: Julius
+      orcid: "https://orcid.org/0000-0003-4921-5179"
+  year: 2027
+  month: 2
+  collection-title: "47. GIL-Jahrestagung, Souveränität in der Land-, Forst- und Ernährungswirtschaft"
+  conference:
+    name: "47. GIL-Jahrestagung"
+    city: Triesdorf
+    region: Bavaria
+    country: DE
+  publisher:
+    name: "Gesellschaft für Informatik e.V."
+  # Add volume, pages and doi once the proceedings are published.

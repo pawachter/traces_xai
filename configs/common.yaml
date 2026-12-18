@@ -1,0 +1,11 @@
+paths:
+  root: data/PhenoBench
+  cache: data/cache
+  quadrants: data/splits/quadrants.json
+  splits: data/splits/splits.json
+  runs: outputs/runs
+  critic: outputs/runs/critic/critic.pt
+data:
+  train_split: train_1
+train:
+  seed: 0

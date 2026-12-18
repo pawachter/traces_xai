@@ -1,0 +1,52 @@
+base: common.yaml
+arm: dif_pix
+family: diffusion
+trainer: dif_pix
+gpus: 1
+data:
+  crop_size: 512
+  p_weed: 0.5
+  p_crop: 0.3
+  jitter: 128
+  workers: 16
+  limit: 0
+model:
+  ch_g: 64
+  w_dim: 512
+  precond: true
+  sigma_data: 0.427
+  hires_blocks: false
+  attn_res: []
+  dropout: 0.1
+loss:
+  weed_w: 8.0
+  mask_dropout: 0.1
+  stage_dropout: 0.1
+  sigma_clip: 0.05
+noise:
+  shift: 5.89
+optim:
+  lr: 1.0e-4
+  beta1: 0.9
+  beta2: 0.999
+  wd: 1.0e-2
+  warmup: 1000
+  clip: 1.0
+  ema: 0.9999
+train:
+  steps: 200000
+  batch_size: 16
+  amp: bf16
+  compile: default
+  ckpt_every: 5000
+  keep_every: 5000
+  log_every: 200
+sample:
+  render_steps: 32
+  rho: 7.0
+  sigma_max: 640.0
+  sigma_min: 0.002
+  cfg_mask: 1.5
+  render_amp: bf16
+  cand_mask: 1.5
+  mask_grid: [1.0, 1.5, 2.0]

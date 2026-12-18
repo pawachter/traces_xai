@@ -1,0 +1,26 @@
+base: diffusion.yaml
+arm: dif_dit
+trainer: dif_dit
+gpus: 4
+paths:
+  text_cache: data/cache/flux2_text.pt
+model:
+  repo: black-forest-labs/FLUX.2-klein-base-4B
+  revision: a3b4f4849157f664bdbc776fd7453c2783562f4d
+optim:
+  lr: 1.0e-5
+data:
+  workers: 8
+train:
+  batch_size: 4
+  accum: 2
+  grad_ckpt: false
+  ckpt_every: 1000
+  log_every: 20
+  sample_steps: 40
+  snapshot_dtype: bf16
+sample:
+  render_steps: 40
+  cfg_text: 1.0
+  cfg_mask: 1.0
+  render_amp: bf16

@@ -1,0 +1,27 @@
+base: diffusion.yaml
+arm: dif_unet
+trainer: dif_unet
+gpus: 2
+model:
+  repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+  revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+  hidden: 64
+loss:
+  snr_gamma: 5.0
+optim:
+  lr: 2.0e-5
+data:
+  workers: 14
+train:
+  steps: 90000
+  batch_size: 16
+  amp: bf16
+  grad_ckpt: false
+  compile: default
+  ckpt_every: 2000
+  log_every: 50
+sample:
+  render_steps: 40
+  cfg_text: 1.0
+  cfg_mask: 2.0
+  render_amp: fp16

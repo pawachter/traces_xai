@@ -1,0 +1,4 @@
+base: gan.yaml
+arm: gan_unet
+model:
+  gen: unet

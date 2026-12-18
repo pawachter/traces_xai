@@ -1,0 +1,4 @@
+base: gan.yaml
+arm: gan_spadeg
+model:
+  gen: spade

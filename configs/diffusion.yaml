@@ -1,0 +1,22 @@
+base: common.yaml
+family: diffusion
+data:
+  resolution: 512
+  p_weed: 0.5
+  p_crop: 0.3
+  jitter: 128
+loss:
+  weed_w: 8.0
+  size_w: true
+  mask_dropout: 0.1
+  caption_dropout: 0.1
+optim:
+  lr_new: 1.0e-4
+  warmup: 1000
+  wd: 1.0e-2
+  clip: 1.0
+  ema: 0.999
+train:
+  steps: 60000
+  global_batch: 32
+  keep_every: 5000

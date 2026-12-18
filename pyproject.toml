@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==65.5.1", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traces-xai"
+version = "1.0.0"
+description = "Mask-conditioned PhenoBench generation, evaluation and contrastive attribution"
+readme = "readme.md"
+requires-python = ">=3.11,<3.12"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Paul Wachter", email = "p.wachter@hs-osnabrueck.de"},
+  {name = "Lukas Niehaus", email = "l.niehaus.1@hs-osnabrueck.de"},
+  {name = "Julius Schöning", email = "j.schoening@hs-osnabrueck.de"},
+]
+dependencies = [
+  "torch==2.6.0+cu124", "torchvision==0.21.0+cu124", "torch-fidelity==0.4.0",
+  "diffusers==0.39.0", "transformers==5.15.0", "accelerate==1.14.0",
+  "peft==0.20.0", "numpy==2.4.6", "scipy==1.17.1", "pillow==12.3.0",
+  "PyYAML==6.0.3", "lpips==0.1.4", "Jinja2==3.1.6", "safetensors==0.8.0",
+]
+
+[project.scripts]
+traces-reproduce = "traces_xai.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/traces_xai/configs" = ["configs/*.yaml"]
+"share/traces_xai/data/splits" = ["data/splits/*.json"]

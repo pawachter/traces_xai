@@ -1,0 +1,39 @@
+base: common.yaml
+family: gan
+trainer: gan
+gpus: 1
+data:
+  crop_size: 512
+  p_weed: 0.5
+  p_crop: 0.3
+  jitter: 128
+  size_w: true
+  workers: 12
+  limit: 0
+model:
+  ch_g: 64
+  z_dim: 64
+discriminator:
+  ch_d: 64
+loss:
+  lambda_lm: 5.0
+augment:
+  ada_target: 0.6
+  aug_p_max: 0.6
+optim:
+  lr_g: 1.0e-4
+  lr_d: 4.0e-4
+  beta1: 0.0
+  beta2: 0.999
+  ema: 0.9999
+train:
+  iters: 150000
+  batch_size: 16
+  amp: bf16
+  compile: default
+  reuse_fake: true
+  ckpt_every: 5000
+  keep_every: 5000
+  log_every: 200
+sample:
+  rederive_sn: true
